@@ -1,0 +1,56 @@
+<div class="container w-75 m-auto mt-4">
+  <div class="container">
+    <div class="alert alert-success" role="alert">
+      Books (From API) (Total Data : {{resPagination.totalData}})
+    </div>
+    <div class="row row-cols-1 row-cols-sm-3 g-3"> <!-- 1 rows -->
+      <ng-container *ngIf="reloadPage">
+        <div class="d-flex justify-content-center m-auto" style="height: 1130px; padding-top: 600px">
+          <div class="spinner-border" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+        </div>
+      </ng-container>
+      <ng-container *ngIf="!reloadPage">
+        <ng-container  *ngFor="let book of books">
+          <div class="col" >
+            <div class="card h-100" >
+              <img [src]="book.image" class="card-img-top w-100" alt="...">
+              <div class="card-body">
+                <h5 class="card-title">ID {{book.bid}}</h5>
+                <p class="card-text">
+                  Title : {{book.title}}
+                  <br/>
+                  Description : {{(book.description.length > 25) ? book.description.substring(0,20)+'...' : book.description}}
+                  <br/>
+                  Price : {{book.price | currency : 'THB'}}
+                </p>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </ng-container>
+    </div>
+    <!-- *** pagination-a -->
+    <ng-container > <!-- *ngIf="employeesByPageNumber" -->
+      <div class="mt-4 container ">
+        <nav aria-label="...">
+          <ul class="pagination justify-content-end">
+            <li class="page-item {{reqPagination.pageSelect == 1 ? 'disabled' : ''}}" style="cursor: pointer">
+              <a class="page-link" (click)="onUpdatePagePagination('P')">Previous</a>
+            </li>
+            <ng-container *ngFor="let page of getTotalPageNumberAsArray();">
+              <li class="page-item {{page === reqPagination.pageSelect ? 'active' : ''}}" style="cursor: pointer">
+                <a class="page-link" (click)="setPageNumberSelect(page)">{{page}}</a>
+              </li>
+            </ng-container>
+            <li class="page-item {{reqPagination.pageSelect == this.resPagination.totalPages ? 'disabled' : ''}}" style="cursor: pointer">
+              <a class="page-link" (click)="onUpdatePagePagination('N')">Next</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </ng-container>
+  </div>
+</div>
+

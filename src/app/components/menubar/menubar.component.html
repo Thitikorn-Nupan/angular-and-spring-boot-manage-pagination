@@ -1,0 +1,15 @@
+<ng-container *ngIf="navBars">
+  <ul class="nav nav-tabs">
+    <li class="nav-item">
+      <a class="nav-link active" aria-current="page">{{navBars[0].label}}</a>
+    </li>
+    <li class="nav-item dropdown">
+      <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown"  role="button" aria-expanded="false">Programs</a>
+      <ul class="dropdown-menu">
+        <ng-container  *ngFor="let navBar of navBars; let i = index">
+          <li *ngIf="i > 0"><a class="dropdown-item" [style]="navBar.style" [routerLink]="navBar.routerLink">{{navBar.label}}</a></li>
+        </ng-container>
+      </ul>
+    </li>
+  </ul>
+</ng-container>
