@@ -1,0 +1,94 @@
+<nav class="bg-gray-800">
+  <div class="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
+    <div class="relative flex h-16 items-center justify-between">
+      <div class="flex flex-1 items-center justify-center sm:items-stretch sm:justify-start">
+        <div class="flex flex-shrink-0 items-center">
+          <img class="h-8 w-auto" [src]="'https://img.icons8.com/?size=100&id=FDzkrB2Nvi5q&format=png&color=000000'"
+               alt="Your Company">
+        </div>
+        <div class="hidden sm:ml-6 sm:block">
+          <div class="flex space-x-4">
+            <!-- active:scale-50 hover:transition-all -->
+            <ng-container *ngFor="let route of routerLinks; let id = index">
+              <a class="rounded-md px-3 py-2 text-sm font-medium text-white active:scale-50 hover:transition-all"
+                 [routerLink]="route.route">{{ route.label }}</a>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+      <div class="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
+        <!-- Profile dropdown -->
+        <div class="relative ml-3">
+          <!-- as icon -->
+          <button (click)="onDropdownClicked()"
+                  style="transition: 0.3s ease-in-out;cursor: pointer"
+                  type="button"
+                  class="relative rounded-full bg-gray-800 p-1 text-gray-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-800 hover:transition-all"
+                  id="user-menu-button" aria-expanded="false" aria-haspopup="true">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                 aria-hidden="true" data-slot="icon">
+              <path class="" stroke-linecap="round" stroke-linejoin="round"
+                    d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"/>
+            </svg>
+          </button>
+          <!--
+            use "absolute" will not have any reaction to another position
+          -->
+          <ng-container *ngIf="isDropdownClicked">
+            <div
+              class="absolute right-0 z-10 mt-2 w-48 origin-top-right rounded-md bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none"
+              role="menu" aria-orientation="vertical" aria-labelledby="user-menu-button" tabindex="-1">
+              <!-- Active: "bg-gray-100", Not Active: "" -->
+              <ng-container *ngFor="let route of routerLinks; let id = index">
+                <ng-container *ngIf="id > 3">
+                  <a class="block px-4 py-2 text-sm text-gray-800 hover:bg-slate-100 hover:transition-all"
+                     role="menuitem" tabindex="-1" id="user-menu-item-0"
+                     [routerLink]="route.route">{{ route.label }}</a>
+                </ng-container>
+              </ng-container>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<!--<nav class="border-gray-200 bg-gray-50 dark:bg-gray-800 dark:border-gray-700">
+  <div class=" flex flex-wrap items-center justify-between mx-auto pt-5 pb-5">
+    <a href="" class="flex items-center space-x-3 rtl:space-x-reverse ml-10">
+      <img src="assets/t.png"  class="h-8" alt="Flowbite Logo" />
+      <span class="self-center text-2xl font-semibold whitespace-nowrap dark:text-white">TTKNP</span>
+    </a>
+    <button (click)="onDropdownClicked()"
+            data-collapse-toggle="navbar-hamburger"
+            type="button"
+            class="inline-flex items-center justify-center p-2 w-10 h-10 text-sm text-gray-500 rounded-lg hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600 mr-10"
+            aria-controls="navbar-hamburger"
+            aria-expanded="true">
+      <span class="sr-only">Open main menu</span>
+      <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
+        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/>
+      </svg>
+    </button>
+    &lt;!&ndash;*ngIf="isDropdownClicked" &ndash;&gt;
+    <div *ngIf="isDropdownClicked"  class="absolute w-full"  id="navbar-hamburger" style="margin-top: 220px;z-index: 1">
+      <ul class="flex flex-col font-medium mt-4 rounded-lg bg-gray-50 dark:bg-gray-800 dark:border-gray-700 text-center">
+        <li>
+          <a href="#" class="block py-2 px-3 text-white bg-blue-700 rounded dark:bg-blue-600" aria-current="page">Home</a>
+        </li>
+        <li>
+          <a href="#" class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">Services</a>
+        </li>
+        <li>
+          <a href="#" class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 dark:text-gray-400 md:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white">Pricing</a>
+        </li>
+        <li>
+          <a href="#" class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">Contact</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>-->
+
